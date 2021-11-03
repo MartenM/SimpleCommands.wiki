@@ -21,17 +21,24 @@ public class DebugCommand extends SimpleCommand {
 ## Sub commands
 After having defined a root command we can attach new SimpleCommands to it as you might have seen it already.
 For simplicity we will only show their constructor here:
+
+### Standart permission node
+```java
+public SimpleTeleport() {
+  super("tp", "a.custom.permission", true);
+}
+```
+Define your own permission node. Simple.
+
+### Stacking permission node
 ```java
 public SimpleKillPlayer() {
   super("kill", "+kill", false);
 }
 
-public SimpleTeleport() {
-  super("tp", "a.custom.permission", true);
-}
 ```
-The SimpleKillPlayer command has the permission: `+kill`. The `+` operator attaches the permission to that of the parent. The parents' permission, in this case, is: `example.commands.debug`. The final permission for this command will be `example.commands.debug.kill`. Commands can be stacked like this as much as you want.
+The SimpleKillPlayer command has the permission: `+kill`. The `+` operator attaches the permission to that of the parent. The parents' permission, in this case, is: `example.commands.debug`. The final permission for this command will be `example.commands.debug.kill`. 
+Permissions can be stacked like this as much as you want. As an example, consider the following nesting of commands with their permission: `example.commands.nest`, `+fire`, '`notch`. The final command `/nest fire notch` will have the permission `example.commands.nest.fire.notch`.
 
-The SimpleTeleport command shows that we can still define them our self too.
-
-Please note that the original root permission `example.commands.debug` is never tested for!
+### Sub-command without permission
+In cases where your sub-command has not specified a permission, the parents' permission node will be used.
