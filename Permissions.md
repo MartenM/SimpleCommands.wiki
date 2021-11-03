@@ -1,4 +1,3 @@
-# Permissions
 One of the features that makes SimpleCommands is easy to use is the fact that the permission handling is taken care of by the SimpleCommand class.
 The only thing you need to do is define them and the library will take control of the rest!
 
