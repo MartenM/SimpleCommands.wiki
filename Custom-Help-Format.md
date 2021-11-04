@@ -5,7 +5,7 @@ The current format can easily be changed by a developer like you. First, we need
 Each root command (the one that is at the start `/test`) has its own SimpleHelpFormatter. This formatter is used by its children too.
 This formatted can be changed when creating the class. One can simply change only the plugin name or implement a custom formatted.
 
-If you want the children to have a different format you can do so. Simply set the formatted in the constructor of these commands. To create your own formatted please look at the section down below.
+If you want the children to have a different format you can do so. Simply set the formatter in the constructor of these commands. To create your own formatted please look at the section down below.
 
 ### Change only the header
 The SimpleHelpFormatter that comes with SimpleCommands allows you to only change the header name. You can use the following code to do so:
