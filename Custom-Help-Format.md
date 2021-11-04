@@ -63,7 +63,7 @@ public class CustomHelpFormatter implements ISimpleHelpFormatter {
 }
 ```
 
-And in the command (most often the root command) you need to set the formatter for the command:
+And in the command (most often the root command) you need to set the formatted. The children will inherit this formatted by default although they can specify their own.
 ```java
 public class SimpleTestCommand extends SimpleCommand {
 
