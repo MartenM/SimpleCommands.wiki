@@ -31,10 +31,8 @@ In order to change the whole format, you need to implement your own instance of 
 ```java
 public class CustomHelpFormatter implements ISimpleHelpFormatter {
 
-    private String header;
-
     public SimpleHelpFormatter() {
-        this.header = "&6&lCommand Help";
+
     }
 
     /**
@@ -44,7 +42,7 @@ public class CustomHelpFormatter implements ISimpleHelpFormatter {
      */
     @Override
     public void sendHelp(CommandSender sender, List<SimpleCommand> subCommands) {
-        send(sender, String.format("&7===============[ %s &7]===============", header));
+        send(sender, "&7===============[ PLUGIN &7]===============");
         send(sender, " ");
 
         for(SimpleCommand cmd : subCommands) {
@@ -57,14 +55,6 @@ public class CustomHelpFormatter implements ISimpleHelpFormatter {
         }
 
         send(sender, " ");
-    }
-
-    /**
-     * Sets the header name.
-     * @param header The new header name.
-     */
-    public void setHeader(String header) {
-        this.header = header;
     }
 
     private void send(CommandSender sender, String message) {
