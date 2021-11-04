@@ -23,11 +23,8 @@ public class SimpleTestCommand extends SimpleCommand {
 }
 ```
 
-### Change the full format
-For users that want to create their own custom help format it's possible to implement the `ISimpleHelpFormatter` and set to the 
-
-### Change the whole format
-In order to change the whole format, you need to implement your own instance of the SimpleCommandFormatter. This formatter can then be set when creating the commands.
+### Custom formatter
+In order to change the whole format, you need to implement your own instance of the `ISimpleCommandFormatter`. This formatter can then be set when creating the commands.
 ```java
 public class CustomHelpFormatter implements ISimpleHelpFormatter {
 
