@@ -6,7 +6,7 @@ Commands that have sub-commands can specify their own permission node. This node
 
 An example root command:
 ```java
-public class DebugCommand extends SimpleCommand {
+public class DebugCommand extends RootCommand {
 
     public DebugCommand() {
         super("debug", "example.commands.debug", false);
@@ -24,18 +24,21 @@ For simplicity we will only show their constructor here:
 
 ### Standart permission node
 ```java
-public SimpleTeleport() {
-  super("tp", "a.custom.permission", true);
+public class SimpleTeleport extends SimpleCommand {
+    public SimpleTeleport() {
+      super("tp", "a.custom.permission", true);
+   }
 }
 ```
 Define your own permission node. Simple.
 
 ### Stacking permission node
 ```java
-public SimpleKillPlayer() {
-  super("kill", "+kill", false);
+public class KillPlayerCommand extends SimpleCommand {
+    public SimpleKillPlayer() {
+       super("kill", "+kill", false);
+    }
 }
-
 ```
 The SimpleKillPlayer command has the permission: `+kill`. The `+` operator attaches the permission to that of the parent. The parents' permission, in this case, is: `example.commands.debug`. The final permission for this command will be `example.commands.debug.kill`. 
 Permissions can be stacked like this as much as you want. As an example, consider the following nesting of commands with their permission: `example.commands.nest`, `+fire`, '`notch`. The final command `/nest fire notch` will have the permission `example.commands.nest.fire.notch`.
