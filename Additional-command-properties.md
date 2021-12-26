@@ -23,3 +23,5 @@ public class ExampleCommand extends SimpleCommand {
     }
 }
 ```
+
+If simply setting the command hidden is not enough and you need more control, you can overwrite the `isHidden()` and `isHidden(CommandSender)` methods in the SimpleCommand class.
